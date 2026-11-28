@@ -59,12 +59,60 @@ const PORTFOLIO_CONTENT = {
     }
   },
 
+  // MORE FEATURED PROJECTS: each entry fills a full project card in the Work
+  // section. "card" must match the card's data-project attribute in the HTML.
+  // Same fields as featuredDashboard (image, caption, links, caseStudy).
+  additionalProjects: [
+    {
+      card: "ecom",
+      image: "assets/ECOM/1.Executive_Summary.png",
+      imageAlt: "Executive Overview page with six KPI cards, daily purchase trend, conversion funnel, and revenue by category, state and channel",
+      caption: "$5.65M purchase-event value from 14,647 purchases by 144,335 users, up 19.6% in November. Electronics drives 87% of value and Apple holds a 54.6% brand share.",
+      liveUrl: "",
+      repositoryUrl: "https://github.com/Ramees903757/E-Commerce-Sales-Analysis",
+      pdfUrl: "assets/ECOM/ECOM_PROJECT.pdf",
+      caseStudy: {
+        "subtitle": "A 7-page Power BI dashboard answering seven business questions on customer behavior, pricing and promotion impact.",
+        "timeline": "",
+        "datasetSize": "160,000 events · 144,335 users · 10,124 products",
+        "role": "",
+        "driveUrl": "",
+        "businessProblem": "An e-commerce client needed dashboards on three themes: a KPI overview, pricing and promotion, and search and recommendations. The analysis had to show how traffic, prices, brands, browsing and special promotions affect sales, and document who can use the dashboard, the value it creates and the data still needed.",
+        "technicalSolution": [
+          "Cleaned the event log and promotion data in Power Query: typed columns, parsed dates by locale, removed blank rows and added day and week fields.",
+          "Rebuilt the data model with a DAX Date table and matched promotions on product and date, isolating the 294 events on the 61 real promotion days.",
+          "Corrected the revenue logic from $844.5K (distinct products × average price) to $5.65M (sum of price on Purchase events), and used event-based rates because 98.5% of sessions hold one event.",
+          "Wrote 98 DAX measures in 11 folders, using CALCULATE, RANKX top-N, month-over-month labels, TREATAS matched baselines, MEDIANX and field parameters.",
+          "Built 7 linked pages (Executive Overview, Traffic, Pricing, Brand & Category, Browsing & Recommendations, Promotion Impact, Insights) with synced slicers, navigation and a reset button."
+        ],
+        "impactTitle": "Key findings",
+        "impact": [
+          "Electronics brings 87% of purchase value; Apple alone holds 54.6% ($3.09M).",
+          "Friday to Sunday are the busiest days (26.9K users on Friday vs 17.6K on Monday); peak hour is 15:00.",
+          "Computers average $644 vs $81 for Apparel, a 7.9× price gap.",
+          "67 products get 100+ views but below-average cart rates, giving merchandising a ready fix list.",
+          "Promoted products converted 26.9% on promotion day vs 20.4% on other days (+6.5 pp over 61 product-days; an association, not proven causal lift)."
+        ],
+        "additionalImages": [
+          {image: "assets/ECOM/2.Traffic.png", imageAlt: "Traffic and behavior page", caption: "Traffic by weekday, channel, day × hour heatmap and daypart."},
+          {image: "assets/ECOM/3.Pricing.png", imageAlt: "Pricing analysis page", caption: "Switchable price chart by category, brand, hour or channel, with brand prices and price bands."},
+          {image: "assets/ECOM/4.Brand.png", imageAlt: "Brand and category performance page", caption: "Top 10 brands by value and views, daily brand share and view-to-purchase rate by category."},
+          {image: "assets/ECOM/5.Search.png", imageAlt: "Browsing and recommendations page", caption: "Most-viewed vs purchased products, opportunity SKUs, co-viewed category pairs and brand × category browsing."},
+          {image: "assets/ECOM/6.Promotion.png", imageAlt: "Promotion and price response page", caption: "Promoted vs other days per SKU-day, ±7-day promotion window and promotion health table."},
+          {image: "assets/ECOM/7.Insights.png", imageAlt: "Insights and recommendations page", caption: "Findings, prioritised action plan, limitations and additional data needed."}
+        ]
+      }
+    }
+  ],
+
   // Add objects between [ and ]. Put a comma between multiple objects.
   // Dashboard fields: title, summary, tools (a list), image, imageAlt,
   // dataNote, liveUrl, repositoryUrl, pdfUrl, caseStudy. Only title is required.
   // Every dashboard gets an Open Full View button. Add its own caseStudy object
   // using the same fields as the featured example above. Tools use its tools list.
-  dashboards: [],
+  dashboards: [
+
+  ],
 
   // Course fields: title, provider, date, status, url, certificatePdf.
   // Use the exact course title. Mark unfinished training as "In progress".
@@ -1855,6 +1903,11 @@ main {
   background: rgba(var(--accent-rgb),.06);
 }
 
+/* Space between stacked project cards. */
+.project-grid-next {
+  margin-top: 22px;
+}
+
 /* Extra dashboard cards are shown only for configured work. */
 .dashboard-gallery {
   display: grid;
@@ -2672,6 +2725,78 @@ html.case-study-open { overflow: hidden; }
               </div>
             </article>
           </div>
+
+          <div class="project-grid project-grid-next">
+            <article class="cell project-card" data-project="ecom" data-tilt data-reveal>
+              <div class="project-main">
+                <div class="project-meta">
+                  <span class="project-index">02</span>
+                  <p class="eyebrow">Case-study project</p>
+                </div>
+                <h3>E-commerce Customer Behavior<br> &amp; Promotion Analytics</h3>
+                <p class="project-description">I modelled two months of e-commerce event data and built a seven-page interactive Power BI dashboard covering KPIs, traffic, pricing, brands, browsing behavior, and special-promotion impact.</p>
+                <ul class="tags project-tags" aria-label="Project technology stack">
+                  <li>Power BI</li>
+                  <li>Power Query</li>
+                  <li>DAX</li>
+                  <li>Data Modeling</li>
+                </ul>
+                <div class="full-view-actions" id="ecom-full-view" hidden="hidden"></div>
+                <details class="project-detail">
+                  <summary>Explore the build</summary>
+                  <ul>
+                    <li>Rebuilt the revenue logic (from $844.5K to $5.65M), added a Date table, and matched promotions on product and date to isolate the real promotion days.</li>
+                    <li>Wrote 98 DAX measures for KPIs, month-over-month labels, dynamic top-N rankings, conversion funnels, and matched-baseline promotion analysis.</li>
+                  </ul>
+                </details>
+                <a class="profile-link" href="https://github.com/Ramees903757/E-Commerce-Sales-Analysis" target="_blank" rel="noopener noreferrer">
+          Project repository
+          <span class="arrow" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3">
+                      <path d="M4 16 16 4M5 4h11v11"></path>
+                    </svg>
+                  </span>
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+              <div class="dataset">
+                <p class="eyebrow dataset-label">Dataset scope / Oct–Nov 2019</p>
+                <div class="dataset-number">160,000</div>
+                <p class="dataset-subtitle">customer events analysed</p>
+                <dl class="dataset-stats">
+                  <div>
+                    <dt>Unique users</dt>
+                    <dd>144,335</dd>
+                  </div>
+                  <div>
+                    <dt>Products</dt>
+                    <dd>10,124</dd>
+                  </div>
+                  <div>
+                    <dt>DAX measures</dt>
+                    <dd>98</dd>
+                  </div>
+                  <div>
+                    <dt>Dashboard pages</dt>
+                    <dd>7</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="featured-dashboard" id="ecom-dashboard" hidden="hidden"></div>
+              <div class="project-coverage">
+                <p class="eyebrow">Dashboard coverage</p>
+                <ul class="coverage-list">
+                  <li>KPI overview</li>
+                  <li>Traffic</li>
+                  <li>Pricing</li>
+                  <li>Brands &amp; categories</li>
+                  <li>Browsing</li>
+                  <li>Promotions</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
           <div class="dashboard-gallery" id="dashboard-gallery" hidden="hidden" aria-label="Additional dashboard projects"></div>
         </div>
       </section>
@@ -3013,6 +3138,32 @@ html.case-study-open { overflow: hidden; }
     });
   }
 
+  // Additional full project cards (matched by data-project in the HTML).
+  const projectCard = id => document.querySelector('.project-card[data-project="' + value(id) + '"]');
+  for (const extra of Array.isArray(data.additionalProjects) ? data.additionalProjects : []) {
+    if (!extra || typeof extra !== 'object') continue;
+    const card = projectCard(extra.card);
+    const block = card && card.querySelector('.featured-dashboard');
+    if (!block) continue;
+    const title = card.querySelector('h3') ? card.querySelector('h3').textContent.replace(/\s+/g, ' ').trim() : 'Project';
+    const extraPreview = dashboardImage(extra, title + ' dashboard');
+    let extraCaption = null;
+    if (extraPreview) {
+      block.append(extraPreview);
+      if (value(extra.caption)) {
+        extraCaption = element('p', '', value(extra.caption));
+        block.append(extraCaption);
+      }
+      extraPreview.querySelector('img').addEventListener('error', () => {
+        if (extraCaption) extraCaption.remove();
+        block.hidden = !block.childElementCount;
+      });
+    }
+    const extraLinks = evidenceLinks(extra);
+    if (extraLinks) block.append(extraLinks);
+    block.hidden = !block.childElementCount;
+  }
+
   const gallery = byId('dashboard-gallery');
   for (const item of records(data.dashboards)) {
     const card = element('article', 'dashboard-card');
@@ -3115,6 +3266,25 @@ html.case-study-open { overflow: hidden; }
         pdfUrl: featuredSettings.pdfUrl,
         caseStudy: featuredSettings.caseStudy || {},
         actionSlot: byId('featured-full-view')
+      });
+    }
+    for (const extra of Array.isArray(data.additionalProjects) ? data.additionalProjects : []) {
+      if (!extra || typeof extra !== 'object') continue;
+      const card = document.querySelector('.project-card[data-project="' + value(extra.card) + '"]');
+      if (!card) continue;
+      projectList.push({
+        title: textOf(card.querySelector('h3')),
+        summary: textOf(card.querySelector('.project-description')),
+        tools: [...card.querySelectorAll('.project-tags li')].map(textOf),
+        dataNote: textOf(card.querySelector('.project-meta .eyebrow')),
+        image: extra.image,
+        imageAlt: extra.imageAlt,
+        caption: extra.caption,
+        liveUrl: extra.liveUrl,
+        repositoryUrl: extra.repositoryUrl,
+        pdfUrl: extra.pdfUrl,
+        caseStudy: extra.caseStudy || {},
+        actionSlot: card.querySelector('.full-view-actions')
       });
     }
     const additionalCards = [...byId('dashboard-gallery').querySelectorAll('.dashboard-card')];
